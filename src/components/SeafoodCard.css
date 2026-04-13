@@ -1,0 +1,233 @@
+.seafood-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease both;
+  cursor: pointer;
+}
+
+.seafood-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent, #00c6ff) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.seafood-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 198, 255, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+.seafood-card:hover::before {
+  opacity: 0.04;
+}
+
+/* Badges */
+.seafood-card__badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seafood-card__category {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+  border: 1px solid;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.seafood-card__featured {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: rgba(255, 215, 0, 0.15);
+  color: var(--color-gold);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.seafood-card__out {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: rgba(255, 107, 107, 0.15);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+/* Image / Emoji */
+.seafood-card__img-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100px;
+  margin: 4px 0;
+}
+
+.seafood-card__emoji {
+  font-size: 64px;
+  line-height: 1;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 4px 20px rgba(0, 198, 255, 0.3));
+}
+
+.seafood-card:hover .seafood-card__emoji {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.seafood-card__glow {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Body */
+.seafood-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.seafood-card__name {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.seafood-card__name-en {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: -4px 0 0;
+}
+
+.seafood-card__origin {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.seafood-card__desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Tags */
+.seafood-card__tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seafood-card__tag {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-primary);
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: rgba(0, 198, 255, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(0, 198, 255, 0.2);
+}
+
+/* Rating */
+.seafood-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seafood-card__stars {
+  color: var(--color-gold);
+  font-size: 13px;
+}
+
+.seafood-card__rating-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-gold);
+  font-family: var(--font-primary);
+}
+
+.seafood-card__reviews {
+  font-size: 11px;
+  color: var(--color-text-dim);
+}
+
+/* Footer */
+.seafood-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.seafood-card__price {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 800;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.seafood-card__unit {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-left: 2px;
+}
+
+.seafood-card__btn {
+  font-size: 12px;
+  padding: 8px 16px;
+  background: var(--gradient-primary);
+  color: white;
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(0, 198, 255, 0.25);
+}
+
+.seafood-card__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 198, 255, 0.4);
+}
+
+.seafood-card__btn--disabled {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  pointer-events: none;
+}

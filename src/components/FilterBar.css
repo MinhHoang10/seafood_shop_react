@@ -1,0 +1,105 @@
+.filterbar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* Search */
+.filterbar__search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 500px;
+}
+
+.filterbar__search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.filterbar__search {
+  width: 100%;
+  padding: 14px 44px 14px 44px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+  backdrop-filter: blur(12px);
+}
+
+.filterbar__search::placeholder { color: var(--color-text-dim); }
+
+.filterbar__search:focus {
+  border-color: var(--color-primary);
+  background: rgba(14, 40, 80, 0.8);
+  box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.1);
+}
+
+.filterbar__clear {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  transition: var(--transition);
+}
+
+.filterbar__clear:hover { color: var(--color-text); }
+
+/* Category pills */
+.filterbar__cats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterbar__cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 50px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filterbar__cat:hover {
+  border-color: rgba(0, 198, 255, 0.35);
+  color: var(--color-text);
+  background: rgba(0, 198, 255, 0.08);
+}
+
+.filterbar__cat--active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0, 198, 255, 0.3);
+}
+
+/* Count */
+.filterbar__count {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.filterbar__count strong {
+  color: var(--color-primary);
+  font-family: var(--font-primary);
+}
